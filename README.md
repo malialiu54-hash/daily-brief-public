@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Daily Brief
 
-## Getting Started
+An AI meeting assistant that automates the preparation before meetings and the write-up afterwards.
 
-First, run the development server:
+## The problem
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Preparing for meetings and writing them up afterwards takes hours of manual work each week. With back-to-back meetings, prep gets skipped, context gets lost, action items slip and follow-up emails go out late or not at all. Daily Brief automates both ends: it generates a brief before each meeting, then a memo, action items and a follow-up email afterwards.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## What it does
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Pre-meeting brief:** summarises who's attending, the purpose of the meeting and the key context before it starts.
+- **Post-meeting memo:** turns notes into a clear memo with action items, owners and due dates.
+- **Follow-up email:** drafts a professional email to attendees, plus a private recap for the executive only.
+- **Dashboard:** shows upcoming meetings at a glance.
+- **Login and roles:** secure email/password sign-in, with an admin area for managing the app.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Built with
 
-## Learn More
+- Next.js (React, TypeScript)
+- Tailwind CSS
+- Supabase (database and authentication)
+- Claude API by Anthropic (AI writing)
+- Deployed on Railway
 
-To learn more about Next.js, take a look at the following resources:
+## My role
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+I spotted the need and designed and built the whole app myself: the interface, the database, the login system, the AI prompts and the deployment.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Running it locally
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Create a `.env.local` file containing your own Supabase project URL and keys, plus `ANTHROPIC_API_KEY`.
+3. Set up the database by running `supabase-schema.sql` in your Supabase project.
+4. Start the app:
+   ```bash
+   npm run dev
+   ```
+5. Open http://localhost:3000.
